@@ -4,14 +4,31 @@
 
 ---
 
+## System Requirements & First-Time Download Notice
+
+- **GPU Recommended for Fast Speed:** A dedicated **NVIDIA GPU (`4 GB+` VRAM, CUDA-capable)** is strongly recommended for the fastest, sub-second inference (**`~0.4–1.2 s`** per scan with full 4-View TTA + Dual LayerCAM). **Apple Silicon Macs (`M1–M4`)** run via Metal (`MPS`) at **`~1.2–2.5 s`** per scan.
+- **Automatic CPU Fallback (Slower):** No GPU is strictly required—if no NVIDIA GPU or compatible CUDA driver is detected, the launcher and app automatically fall back to **CPU mode**. Please note that CPU inference is **noticeably slower** (**`~2.5–4.5 s`** per scan on a typical modern laptop, and slower on older CPUs); VenoScan automatically switches to **Fast 1-View mode** on CPU to keep response times practical.
+- **Large One-Time First-Run Download:** The very first launch downloads required libraries and pretrained model weights once:
+  - **NVIDIA GPU PCs:** **`~3.2–4.2 GB`** total download (**`~5 GB`** free disk space once unpacked), mainly due to CUDA-enabled PyTorch (`~2.5–3.5 GB`) plus Python dependencies and the `~340 MB` fp16 VenoScan weights.
+  - **CPU-Only / macOS PCs:** **`~1.0–1.2 GB`** total download (**`~2 GB`** free disk space unpacked) for standard PyTorch, dependencies, and the `~340 MB` fp16 weights.
+- **Offline & Self-Contained Afterward:** This download happens **only once** during initial setup. Every launch after that starts in seconds, runs **100% offline**, and stays completely inside this folder.
+
+| System Type | Inference Backend & Default Mode | Typical Speed / Scan | First-Run Download | Free Disk Needed |
+| :--- | :--- | :---: | :---: | :---: |
+| **NVIDIA GPU (`4 GB+` VRAM)** *(Recommended)* | CUDA (`bf16`/`fp16`) · 4-View TTA + Dual LayerCAM | **`~0.4–1.2 s`** | `~3.2–4.2 GB` | `~5 GB` |
+| **Apple Silicon (`M1–M4`)** | Metal (`MPS`) · 4-View TTA + Dual LayerCAM | `~1.2–2.5 s` | `~1.0–1.2 GB` | `~2 GB` |
+| **CPU-Only Laptop / Desktop** *(Auto-Fallback)* | CPU (`fp32`) · Fast 1-View + Stage-3 LayerCAM | `~2.5–4.5 s` *(slower)* | `~1.0–1.2 GB` | `~2 GB` |
+
+---
+
 ## Option 1 — Windows 1-Click Run (Easiest, No Git Needed)
 
 1. **Prerequisite:** Install **Python 3.10+** from [python.org/downloads](https://www.python.org/downloads/) and make sure **"Add python.exe to PATH"** is checked during installation.
 2. On GitHub, click **Code -> Download ZIP** (or run `git clone https://github.com/AstaPasta0/VenoScan-model.git`) and extract the folder anywhere on your PC.
 3. Double-click **`Launch_VenoScan.bat`**.
-   - **First run only:** Automatically creates a local `.venv` inside this folder, installs PyTorch (CUDA if an NVIDIA GPU is detected, otherwise lightweight CPU) plus required packages, downloads the `~340 MB` pretrained fp16 weights once from [GitHub Releases (`v1.0.0`)](https://github.com/AstaPasta0/VenoScan-model/releases/tag/v1.0.0), and opens the web app at `http://127.0.0.1:7860`.
+   - **First run:** Creates a local `.venv`, installs CUDA or CPU PyTorch + dependencies, fetches the `~340 MB` weights from [GitHub Releases (`v1.0.0`)](https://github.com/AstaPasta0/VenoScan-model/releases/tag/v1.0.0), and opens `http://127.0.0.1:7860`.
    - *Windows SmartScreen note:* For downloaded ZIPs, Windows may show a one-time blue prompt on the first double-click — click **More info -> Run anyway**.
-   - **Every launch after that:** Starts in seconds.
+   - **Subsequent runs:** Launches directly in seconds.
 
 ---
 
